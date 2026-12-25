@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-label="Animated Store Procurement &amp; FMS Workflow">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="lane1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="100%" stop-color="#065f46" />
+    </linearGradient>
+    <linearGradient id="lane2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="lane3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4c1d95" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+    <linearGradient id="lane4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c2d12" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+    <linearGradient id="lane5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#115e59" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+
+    <filter id="dotGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#34d399" />
+    </marker>
+    <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#fbbf24" />
+    </marker>
+    <marker id="arrowRose" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#fb7185" />
+    </marker>
+  </defs>
+
+  <style>
+    .title { font: 700 24px 'Segoe UI', Roboto, Arial, sans-serif; fill: #f8fafc; }
+    .subtitle { font: 400 13px 'Segoe UI', Roboto, Arial, sans-serif; fill: #94a3b8; }
+    .phase-tag { font: 700 12px 'Segoe UI', Roboto, Arial, sans-serif; fill: #e2e8f0; letter-spacing: 0.8px; }
+    .node-title { font: 700 13px 'Segoe UI', Roboto, Arial, sans-serif; fill: #ffffff; }
+    .node-sub { font: 500 10.5px 'Segoe UI', Roboto, Arial, sans-serif; fill: rgba(255,255,255,0.82); }
+    .trigger { font: 600 10px 'Consolas', 'Courier New', monospace; fill: #6ee7b7; }
+    .branch-label { font: 600 10px 'Segoe UI', Roboto, Arial, sans-serif; fill: #fda4af; }
+    .flow-line { stroke: #34d399; stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; }
+    .flow-down { stroke: #6ee7b7; stroke-width: 2.2; fill: none; stroke-dasharray: 5 5; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="1200" height="680" rx="16" fill="url(#canvasBg)" stroke="#1e293b" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="40" y="42" class="title">Animated End-to-End Store &amp; Procurement Workflow</text>
+  <text x="40" y="64" class="subtitle">Planned → Actual timestamp pipeline across 5 operational phases (PMPL • PURAB • PMMPL • REFRASYNTH)</text>
+
+  <!-- Live status badge -->
+  <g transform="translate(1030, 38)">
+    <rect x="0" y="-14" width="130" height="28" rx="14" fill="rgba(16,185,129,0.16)" stroke="#34d399" stroke-width="1" />
+    <circle cx="18" cy="0" r="4" fill="#34d399">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.4s" repeatCount="indefinite" />
+    </circle>
+    <text x="72" y="4" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700">LIVE PIPELINE</text>
+  </g>
+
+  <!-- ================= PHASE 1: INDENT & APPROVALS ================= -->
+  <rect x="28" y="88" width="1144" height="106" rx="12" fill="rgba(16,185,129,0.06)" stroke="rgba(52,211,153,0.28)" stroke-width="1" />
+  <text x="44" y="108" class="phase-tag">PHASE 1 — INDENT &amp; MULTI-LEVEL APPROVALS (table: indent)</text>
+
+  <!-- Connecting line -->
+  <path id="p1" d="M 190 148 L 1005 148" class="flow-line">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1s" repeatCount="indefinite" />
+  </path>
+
+  <!-- Traveling dot -->
+  <circle r="5" fill="#6ee7b7" filter="url(#dotGlow)">
+    <animateMotion dur="5s" repeatCount="indefinite" path="M 190 148 L 1005 148" />
+  </circle>
+
+  <!-- Nodes -->
+  <g transform="translate(46, 120)">
+    <rect width="176" height="58" rx="10" fill="url(#lane1)" stroke="#34d399" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="2.5s" repeatCount="indefinite" />
+    </rect>
+    <text x="88" y="25" text-anchor="middle" class="node-title">1. Create Indent</text>
+    <text x="88" y="43" text-anchor="middle" class="node-sub">sets planned1</text>
+  </g>
+
+  <g transform="translate(274, 120)">
+    <rect width="186" height="58" rx="10" fill="url(#lane1)" stroke="#34d399" stroke-width="1.3" />
+    <text x="93" y="25" text-anchor="middle" class="node-title">2. Dept Indent Approval</text>
+    <text x="93" y="43" text-anchor="middle" class="node-sub">actual1 → planned2</text>
+  </g>
+
+  <g transform="translate(512, 120)">
+    <rect width="186" height="58" rx="10" fill="url(#lane1)" stroke="#34d399" stroke-width="1.3" />
+    <text x="93" y="25" text-anchor="middle" class="node-title">3. Vendor Rate Update</text>
+    <text x="93" y="43" text-anchor="middle" class="node-sub">3 quotes → planned3/4</text>
+  </g>
+
+  <g transform="translate(750, 120)">
+    <rect width="186" height="58" rx="10" fill="url(#lane1)" stroke="#34d399" stroke-width="1.3" />
+    <text x="93" y="25" text-anchor="middle" class="node-title">4. Technical Approval</text>
+    <text x="93" y="43" text-anchor="middle" class="node-sub">Rank L1/L2/L3 → planned4</text>
+  </g>
+
+  <g transform="translate(988, 120)">
+    <rect width="166" height="58" rx="10" fill="url(#lane1)" stroke="#34d399" stroke-width="1.3" />
+    <text x="83" y="25" text-anchor="middle" class="node-title">5. Mgmt Approval</text>
+    <text x="83" y="43" text-anchor="middle" class="node-sub">vendor → planned5</text>
+  </g>
+
+  <!-- Connector Phase 1 -> Phase 2 -->
+  <path d="M 1071 178 L 1071 214 L 138 214 L 138 240" class="flow-down" marker-end="url(#arrowGreen)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite" />
+  </path>
+  <circle r="4.5" fill="#93c5fd" filter="url(#dotGlow)">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 1071 178 L 1071 214 L 138 214 L 138 240" />
+  </circle>
+
+  <!-- ================= PHASE 2: PO & LIFTING ================= -->
+  <rect x="28" y="218" width="1144" height="106" rx="12" fill="rgba(59,130,246,0.07)" stroke="rgba(96,165,250,0.32)" stroke-width="1" />
+  <text x="44" y="238" class="phase-tag">PHASE 2 — PURCHASE ORDER &amp; LIFTING (tables: indent, po_master, store_in)</text>
+
+  <path d="M 190 278 L 1005 278" class="flow-line" stroke="#60a5fa">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1s" repeatCount="indefinite" />
+  </path>
+  <circle r="5" fill="#93c5fd" filter="url(#dotGlow)">
+    <animateMotion dur="4.6s" begin="0.8s" repeatCount="indefinite" path="M 190 278 L 1005 278" />
+  </circle>
+
+  <g transform="translate(46, 248)">
+    <rect width="205" height="58" rx="10" fill="url(#lane2)" stroke="#60a5fa" stroke-width="1.3" />
+    <text x="102" y="25" text-anchor="middle" class="node-title">6. Pending PO</text>
+    <text x="102" y="43" text-anchor="middle" class="node-sub">po_requred = Yes</text>
+  </g>
+
+  <g transform="translate(308, 248)">
+    <rect width="205" height="58" rx="10" fill="url(#lane2)" stroke="#60a5fa" stroke-width="1.3" />
+    <text x="102" y="25" text-anchor="middle" class="node-title">7. Create PO</text>
+    <text x="102" y="43" text-anchor="middle" class="node-sub">po_master + PDF</text>
+  </g>
+
+  <g transform="translate(570, 248)">
+    <rect width="205" height="58" rx="10" fill="url(#lane2)" stroke="#60a5fa" stroke-width="1.3" />
+    <text x="102" y="25" text-anchor="middle" class="node-title">8. PO History</text>
+    <text x="102" y="43" text-anchor="middle" class="node-sub">track &amp; revise POs</text>
+  </g>
+
+  <g transform="translate(832, 248)">
+    <rect width="322" height="58" rx="10" fill="url(#lane2)" stroke="#60a5fa" stroke-width="1.3" />
+    <text x="161" y="25" text-anchor="middle" class="node-title">9. Lifting (Dispatch)</text>
+    <text x="161" y="43" text-anchor="middle" class="node-sub">sets planned6 (+ planned11 if no bill)</text>
+  </g>
+
+  <!-- Connector Phase 2 -> Phase 3 -->
+  <path d="M 993 306 L 993 342 L 150 342 L 150 374" class="flow-down" stroke="#c4b5fd" marker-end="url(#arrowGreen)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite" />
+  </path>
+  <circle r="4.5" fill="#d8b4fe" filter="url(#dotGlow)">
+    <animateMotion dur="3.6s" begin="1.4s" repeatCount="indefinite" path="M 993 306 L 993 342 L 150 342 L 150 374" />
+  </circle>
+
+  <!-- ================= PHASE 3: STORE CHECK, HOD & EXCEPTIONS ================= -->
+  <rect x="28" y="346" width="1144" height="106" rx="12" fill="rgba(139,92,246,0.08)" stroke="rgba(167,139,250,0.32)" stroke-width="1" />
+  <text x="44" y="366" class="phase-tag">PHASE 3 — RECEIVING, QUALITY &amp; EXCEPTIONS (table: store_in)</text>
+
+  <path d="M 190 406 L 980 406" class="flow-line" stroke="#a78bfa">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1s" repeatCount="indefinite" />
+  </path>
+  <circle r="5" fill="#d8b4fe" filter="url(#dotGlow)">
+    <animateMotion dur="4.8s" begin="1.6s" repeatCount="indefinite" path="M 190 406 L 980 406" />
+  </circle>
+
+  <g transform="translate(46, 376)">
+    <rect width="190" height="58" rx="10" fill="url(#lane3)" stroke="#a78bfa" stroke-width="1.3" />
+    <text x="95" y="25" text-anchor="middle" class="node-title">10. Store Check</text>
+    <text x="95" y="43" text-anchor="middle" class="node-sub">actual6 → plannedHod</text>
+  </g>
+
+  <g transform="translate(274, 376)">
+    <rect width="190" height="58" rx="10" fill="url(#lane3)" stroke="#a78bfa" stroke-width="1.3" />
+    <text x="95" y="25" text-anchor="middle" class="node-title">11. HOD Check</text>
+    <text x="95" y="43" text-anchor="middle" class="node-sub">Approved / Rejected</text>
+  </g>
+
+  <g transform="translate(502, 376)">
+    <rect width="196" height="58" rx="10" fill="url(#lane4)" stroke="#fb923c" stroke-width="1.3" />
+    <text x="98" y="25" text-anchor="middle" class="node-title">12. Reject For GRN</text>
+    <text x="98" y="43" text-anchor="middle" class="node-sub">planned7 → actual7</text>
+  </g>
+
+  <g transform="translate(736, 376)">
+    <rect width="196" height="58" rx="10" fill="url(#lane4)" stroke="#fb923c" stroke-width="1.3" />
+    <text x="98" y="25" text-anchor="middle" class="node-title">13. Send Debit Note</text>
+    <text x="98" y="43" text-anchor="middle" class="node-sub">planned9 → actual9</text>
+  </g>
+
+  <g transform="translate(970, 376)">
+    <rect width="184" height="58" rx="10" fill="url(#lane4)" stroke="#fb923c" stroke-width="1.3" />
+    <text x="92" y="25" text-anchor="middle" class="node-title">14. Bill Not Received</text>
+    <text x="92" y="43" text-anchor="middle" class="node-sub">planned11 → actual11</text>
+  </g>
+
+  <!-- Connector Phase 3 -> Phase 4 -->
+  <path d="M 369 434 L 369 470 L 145 470 L 145 504" class="flow-down" stroke="#5eead4" marker-end="url(#arrowGreen)">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite" />
+  </path>
+  <circle r="4.5" fill="#5eead4" filter="url(#dotGlow)">
+    <animateMotion dur="3.4s" begin="2.2s" repeatCount="indefinite" path="M 369 434 L 369 470 L 145 470 L 145 504" />
+  </circle>
+
+  <!-- ================= PHASE 4: PAYMENTS & TALLY AUDIT ================= -->
+  <rect x="28" y="476" width="1144" height="106" rx="12" fill="rgba(20,184,166,0.08)" stroke="rgba(45,212,191,0.32)" stroke-width="1" />
+  <text x="44" y="496" class="phase-tag">PHASE 4 — FREIGHT, PAYMENTS &amp; 5-STAGE AUDIT (tables: fullkitting, payments, tally_entry)</text>
+
+  <path d="M 190 536 L 1015 536" class="flow-line" stroke="#2dd4bf">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1s" repeatCount="indefinite" />
+  </path>
+  <circle r="5" fill="#5eead4" filter="url(#dotGlow)">
+    <animateMotion dur="5s" begin="2.4s" repeatCount="indefinite" path="M 190 536 L 1015 536" />
+  </circle>
+
+  <g transform="translate(46, 506)">
+    <rect width="190" height="58" rx="10" fill="url(#lane5)" stroke="#2dd4bf" stroke-width="1.3" />
+    <text x="95" y="25" text-anchor="middle" class="node-title">15. Freight Payment</text>
+    <text x="95" y="43" text-anchor="middle" class="node-sub">fullkitting logistics</text>
+  </g>
+
+  <g transform="translate(274, 506)">
+    <rect width="206" height="58" rx="10" fill="url(#lane5)" stroke="#2dd4bf" stroke-width="1.3" />
+    <text x="103" y="25" text-anchor="middle" class="node-title">16. Process Payment</text>
+    <text x="103" y="43" text-anchor="middle" class="node-sub">group bills → schedule</text>
+  </g>
+
+  <g transform="translate(518, 506)">
+    <rect width="190" height="58" rx="10" fill="url(#lane5)" stroke="#2dd4bf" stroke-width="1.3" />
+    <text x="95" y="25" text-anchor="middle" class="node-title">17. Make Payment</text>
+    <text x="95" y="43" text-anchor="middle" class="node-sub">NEFT/RTGS → History</text>
+  </g>
+
+  <g transform="translate(746, 506)">
+    <rect width="408" height="58" rx="10" fill="url(#lane5)" stroke="#2dd4bf" stroke-width="1.3" />
+    <text x="204" y="25" text-anchor="middle" class="node-title">18. Audit Data (5 Sub-Stages)</text>
+    <text x="204" y="43" text-anchor="middle" class="node-sub">Audit → Rectify → Reaudit → Tally Entry → Again Audit</text>
+  </g>
+
+  <!-- ================= PHASE 5: SUPPORTING MODULES BAR ================= -->
+  <rect x="28" y="600" width="1144" height="58" rx="12" fill="rgba(30,41,59,0.75)" stroke="#334155" stroke-width="1" />
+  <text x="50" y="634" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">
+    SUPPORTING MODULES:
+  </text>
+
+  <g transform="translate(225, 613)">
+    <rect width="118" height="32" rx="8" fill="#1e293b" stroke="#475569" />
+    <text x="59" y="20" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Dashboard</text>
+  </g>
+  <g transform="translate(355, 613)">
+    <rect width="118" height="32" rx="8" fill="#1e293b" stroke="#475569" />
+    <text x="59" y="20" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Store Issue</text>
+  </g>
+  <g transform="translate(485, 613)">
+    <rect width="118" height="32" rx="8" fill="#1e293b" stroke="#475569" />
+    <text x="59" y="20" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Issue Data</text>
+  </g>
+  <g transform="translate(615, 613)">
+    <rect width="118" height="32" rx="8" fill="#1e293b" stroke="#475569" />
+    <text x="59" y="20" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Inventory</text>
+  </g>
+  <g transform="translate(745, 613)">
+    <rect width="118" height="32" rx="8" fill="#1e293b" stroke="#475569" />
+    <text x="59" y="20" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">DB For PC</text>
+  </g>
+  <g transform="translate(875, 613)">
+    <rect width="132" height="32" rx="8" fill="#1e293b" stroke="#475569" />
+    <text x="66" y="20" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Administration</text>
+  </g>
+  <g transform="translate(1019, 613)">
+    <rect width="132" height="32" rx="8" fill="#064e3b" stroke="#34d399" />
+    <text x="66" y="20" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700">Reset Demo Data</text>
+  </g>
+</svg>
