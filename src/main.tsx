@@ -1,0 +1,853 @@
+import '@/index.css';
+
+import React, { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { AuthProvider } from '@/context/AuthContext.tsx';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+
+import CreateIndent from './components/views/CreateIndent';
+import Dashboard from './components/views/Dashboard';
+import App from './App';
+import ApproveIndent from '@/components/views/ApproveIndent';
+import { SheetsProvider } from './context/SheetsContext';
+import VendorUpdate from './components/views/VendorUpdate';
+import DepartmentApproval from './components/views/TechnicalApproval';
+import RateApproval from './components/views/RateApproval';
+import StoreOutApproval from './components/views/StoreOutApproval';
+import TrainnigVideo from './components/views/TrainingVideo';
+import Liecense from './components/views/License'
+import MakePayment from './components/views/MakePayment';
+import type { RouteAttributes } from './types';
+import {
+    LayoutDashboard,
+    ClipboardList,
+    UserCheck,
+    Users,
+    ClipboardCheck,
+    Truck,
+    PackageCheck,
+    ShieldUser,
+    FilePlus2,
+    ListTodo,
+    Package2,
+    Store,
+    KeyRound,
+    VideoIcon,
+    RotateCcw,
+    PlusCircle,
+    CheckSquare,
+    UserCog,
+    ShieldCheck,
+    Clock,
+    FilePlus,
+    History,
+    ArrowUpCircle,
+    CheckCircle2,
+    FileX,
+    HandCoins,
+    RefreshCw,
+    CreditCard,
+    Send,
+    BarChart,
+    FileWarning,
+    Timer,
+} from 'lucide-react';
+import type { UserPermissions } from './types/sheets';
+import Administration from './components/views/Administration';
+import CreatePO from './components/views/CreatePO';
+import PendingIndents from './components/views/PendingIndents';
+import Order from './components/views/Order';
+import Inventory from './components/views/Inventory';
+import POMaster from './components/views/POMaster';
+import StoreIssue from './components/views/StoreIssue';
+import QuantityCheckInReceiveItem from './components/views/QuantityCheckInReceiveItem';
+import ReturnMaterialToParty from './components/views/ReturnMaterialToParty';
+import SendDebitNote from './components/views/SendDebitNote';
+import IssueData from './components/views/IssueData';
+import GetLift from './components/views/GetLift';
+import StoreIn from './components/views/StoreIn';
+import AuditData from './components/views/AuditData';
+import RectifyTheMistake from './components/views/RectifyTheMistake';
+import ReauditData from './components/views/ReauditData';
+import TakeEntryByTally from './components/views/TakeEntryByTally';
+import ExchangeMaterials from './components/views/ExchangeMaterials';
+import DBforPc from './components/views/DBforPC';
+import AgainAuditing from './components/views/AgainAuditing'
+import BillNotReceived from './components/views/BillNotReceived';
+import FullKiting from './components/views/FullKiting';
+import PendingPo from './components/views/PendingPo';
+import PaymentStatus from './components/views/PaymentStatus';
+import HodStoreApproval from './components/views/HodStoreApproval';
+import TatPage from './components/views/TatPage';
+
+const routes: RouteAttributes[] = [
+    {
+        path: '',
+        name: 'Dashboard',
+        icon: <LayoutDashboard size={20} />,
+        element: <Dashboard />,
+        notifications: () => 0,
+    },
+    {
+        path: 'store-issue',
+        gateKey: 'storeIssue',
+        name: 'Store Issue',
+        icon: <ClipboardList size={20} />,
+        element: <StoreIssue />,
+        notifications: () => 0,
+    },
+
+    {
+        path: 'Issue-data',
+        gateKey: 'issueData',
+        name: 'Issue Data',
+        icon: <ClipboardCheck size={20} />,
+        element: <IssueData />,
+        notifications: (issueSheet: any[]) =>
+            issueSheet.filter(sheet => sheet.planned1 && !sheet.actual1).length,
+    },
+
+
+    {
+        path: 'inventory',
+        name: 'Inventory',
+        gateKey: 'inventory',
+        icon: <Store size={20} />,
+        element: <Inventory />,
+        notifications: () => 0,
+    },
+
+
+    {
+        path: 'create-indent',
+        gateKey: 'createIndent',
+        name: 'Create Indent',
+        icon: <PlusCircle size={20} />,
+        element: <CreateIndent />,
+        notifications: () => 0,
+    },
+    {
+        path: 'approve-indent',
+        gateKey: 'indentApprovalView',
+        name: 'Department Indent Approval',
+        icon: <CheckSquare size={20} />,
+        element: <ApproveIndent />,
+        notifications: (sheets: any[], user: any) => {
+            const data = Array.isArray(sheets[0]) ? sheets[0] : sheets;
+            return data.filter(
+                (sheet: any) =>
+                    (!user || user.firmNameMatch.toLowerCase() === "all" || sheet.firmNameMatch === user.firmNameMatch) &&
+                    sheet.planned1 && sheet.planned1 !== '' &&
+                    (!sheet.actual1 || sheet.actual1 === '')
+            ).length;
+        },
+    },
+    {
+        path: 'vendor-rate-update',
+        gateKey: 'updateVendorView',
+        name: 'Vendor Rate Update',
+        icon: <UserCog size={20} />,
+        element: <VendorUpdate />,
+        notifications: (sheets: any[], user: any) =>
+            sheets.filter((sheet: any) =>
+                (!user || (user.firmNameMatch || '').toLowerCase() === "all" || (sheet.firmNameMatch || sheet.firm_name_match) === user.firmNameMatch) &&
+                sheet.planned2 !== '' && sheet.actual2 === ''
+            ).length,
+    },
+    {
+        path: 'technical-approval',
+        gateKey: 'threePartyApprovalView',
+        name: 'Department Approval',
+        icon: <Users size={20} />,
+        element: <DepartmentApproval />,
+        notifications: (sheetsData: any[], user: any) => {
+            const sheets = Array.isArray(sheetsData[0]) ? sheetsData[0] : sheetsData;
+            // return sheets.filter(
+            //     (sheet: any) =>
+            //         (!user || (user.firmNameMatch || '').toLowerCase() === "all" || (sheet.firmNameMatch || sheet.firm_name_match) === user.firmNameMatch) &&
+            //         (sheet.vendorType || sheet.vendor_type) !== 'Direct' &&
+            //         sheet.planned3 && sheet.planned3 !== '' &&
+            //         (!sheet.actual3 || sheet.actual3 === '') &&
+            //         !(sheet.vendor1_rank || sheet.vendor2_rank || sheet.vendor3_rank)
+            // ).length;
+
+            // Fix Counting Badge problem
+            return sheets.filter((sheet: any) => {
+                const fields = sheet.approvalFields;
+                return fields &&
+                    (!user || (user.firmNameMatch || '').toLowerCase() === 'all' ||
+                        fields.firmName === user.firmNameMatch) &&
+                    ['Three Party', 'Regular'].includes(sheet.vendorType) &&
+                    fields.planned3 != null &&
+                    fields.actual3 === null &&
+                    !(sheet.vendor1_rank || sheet.vendor2_rank || sheet.vendor3_rank);
+            }).length;
+
+        },
+    },
+    {
+        path: 'management-approval',
+        gateKey: 'threePartyApprovalView',
+        name: 'Management Approval',
+        icon: <ShieldCheck size={20} />,
+        element: <RateApproval />,
+        notifications: (sheetsData: any[], user: any) => {
+            const sheets = Array.isArray(sheetsData[0]) ? sheetsData[0] : sheetsData;
+            // return sheets.filter(
+            //     (sheet: any) =>
+            //         (!user || (user.firmNameMatch || '').toLowerCase() === "all" || (sheet.firmNameMatch || sheet.firm_name_match) === user.firmNameMatch) &&
+            //         (sheet.vendorType || sheet.vendor_type) !== 'Direct' &&
+            //         sheet.planned4 && sheet.planned4 !== '' &&
+            //         (!sheet.approvedVendorName && !sheet.approved_vendor_name) &&
+            //         (sheet.vendor1_rank || sheet.vendor2_rank || sheet.vendor3_rank)
+            // ).length;
+
+            // Fix Counting Badge problem
+            return sheets.filter((sheet: any) => {
+                const fields = sheet.approvalFields;
+                return fields &&
+                    (!user || (user.firmNameMatch || '').toLowerCase() === 'all' ||
+                        fields.firmName === user.firmNameMatch) &&
+                    ['Three Party', 'Regular'].includes(sheet.vendorType) &&
+                    fields.planned4 != null &&
+                    fields.approvedVendorName === null &&
+                    (sheet.vendor1_rank || sheet.vendor2_rank || sheet.vendor3_rank);
+            }).length;
+        },
+    },
+    // {
+    //     path: 'pending-pos',
+    //     gateKey: 'pendingIndentsView',
+    //     name: 'PO to Make/Not',
+    //     icon: <ListTodo size={20} />,
+    //     element: <PendingIndents />,
+    //     notifications: (sheets: any[]) =>
+    //         sheets.filter((sheet: any) =>
+    //             sheet.status === "Pending" &&
+    //             sheet.approvedVendorName &&
+    //             sheet.approvedVendorName.toString().trim() !== '' &&
+    //             (!sheet.poRequred ||
+    //                 sheet.poRequred.toString().trim() === '' ||
+    //                 sheet.poRequred.toString().trim() === 'undefined' ||
+    //                 sheet.poRequred === null)
+    //         ).length,
+    // },
+
+    {
+        path: 'pending-poss',
+        gateKey: 'pendingPo', // ✅ CHANGE: lowercase 'o'
+        name: 'Pending PO to be Created',
+        icon: <Clock size={20} />,
+        element: <PendingPo />,
+        notifications: (rows: any[]) => rows.length,
+    },
+
+    {
+        path: 'create-po',
+        gateKey: 'createPo',
+        name: 'Create PO',
+        icon: <FilePlus size={20} />,
+        element: <CreatePO />,
+        notifications: () => 0,
+    },
+
+    {
+        path: 'po-history',
+        gateKey: 'poHistory',
+        name: 'PO History',
+        icon: <History size={20} />,
+        element: <Order />, // Changed from <Order /> to <POHistory />
+        notifications: (sheets: any[], user: any) => {
+            if (!Array.isArray(sheets) || sheets.length === 0) {
+                return 0;
+            }
+
+            try {
+                // Filter by firm and valid PO numbers
+                const sheetsWithPoNumbers = sheets.filter((sheet: any) =>
+                    (!user || (user.firmNameMatch || '').toLowerCase() === "all" || (sheet.firmNameMatch || sheet.firm_name_match) === user.firmNameMatch) &&
+                    sheet?.poNumber &&
+                    sheet?.poNumber.toString().trim() !== ''
+                );
+
+                if (sheetsWithPoNumbers.length === 0) {
+                    return 0;
+                }
+
+                // Create a Map to store unique PO numbers
+                const uniquePOMap = new Map<string, any>();
+
+                // Add only unique PO numbers to the Map
+                sheetsWithPoNumbers.forEach((sheet: any) => {
+                    const poNumber = sheet?.poNumber.toString().trim();
+                    if (poNumber && !uniquePOMap.has(poNumber)) {
+                        uniquePOMap.set(poNumber, sheet);
+                    }
+                });
+
+                // Return count of unique PO numbers
+                return uniquePOMap.size;
+            } catch (error) {
+                console.error('Error calculating PO notifications:', error);
+                return 0;
+            }
+        },
+    },
+
+    {
+        path: 'get-lift',
+        gateKey: 'ordersView',
+        name: 'Lifting',
+        icon: <ArrowUpCircle size={20} />,
+        element: <GetLift />,
+        notifications: (sheetsData: any[], user: any) => {
+            const indentSheet = Array.isArray(sheetsData[0]) ? sheetsData[0] : sheetsData;
+            const storeInSheet = Array.isArray(sheetsData[2]) ? sheetsData[2] : [];
+
+            // Same as the Lifting page: qty already lifted (store-in rows of that indent + firm) is subtracted
+            const liftedByIndent = new Map<string, number>();
+            storeInSheet.forEach((s: any) => {
+                const key = `${s.indentNo || s.indent_no || ''}|${s.firmNameMatch || s.firm_name_match || ''}`;
+                liftedByIndent.set(key, (liftedByIndent.get(key) || 0) + (Number(s.qty) || 0));
+            });
+
+            // Unique PO numbers that satisfy the criteria
+            const uniquePOs = new Set<string>();
+
+            indentSheet.forEach((sheet: any) => {
+                const firm = sheet.firmNameMatch || sheet.firm_name_match;
+                const isFirmMatch = !user || (user.firmNameMatch || '').toLowerCase() === "all" || firm === user.firmNameMatch;
+                const hasPlanned5 = sheet.planned5 && sheet.planned5.toString().trim() !== '';
+                const hasNoActual5 = !sheet.actual5 || sheet.actual5.toString().trim() === '';
+                const isPending = sheet.liftingStatus === 'Pending' || !sheet.liftingStatus;
+
+                // approved qty priority: po_qty > approved_quantity > quantity (same as GetLift page)
+                const rawPoQty = Number(sheet.rawPoQty) || 0;
+                const rawApproved = Number(sheet.approvedQuantity) || 0;
+                const approved = rawPoQty > 0 ? rawPoQty : rawApproved > 0 ? rawApproved : Number(sheet.quantity) || 0;
+                const received = (Number(sheet.receivedQuantity) || 0) + (liftedByIndent.get(`${sheet.indentNumber || ''}|${firm || ''}`) || 0);
+                const hasPendingQty = (approved || Number(sheet.quantity) || 0) - received > 0;
+
+                if (isFirmMatch && hasPlanned5 && hasNoActual5 && isPending && hasPendingQty) {
+                    uniquePOs.add(sheet.poNumber || `NO_PO_${sheet.indentNumber}`);
+                }
+            });
+
+            return uniquePOs.size;
+        },
+    },
+
+
+    {
+        path: 'store-in',
+        gateKey: 'storeIn',
+        name: 'Store Check',
+        icon: <CheckCircle2 size={20} />,
+        element: <StoreIn />,
+        notifications: (sheetsData: any[], user: any) => {
+            const sheets = Array.isArray(sheetsData[0]) ? sheetsData[0] : sheetsData;
+            const filteredByFirm = sheets.filter((item: any) =>
+                (!user || (user.firmNameMatch || '').toLowerCase() === "all" || (item.firmNameMatch || item.firm_name_match) === user.firmNameMatch)
+            );
+
+            // Filter to keep only latest per indent+product (matching StoreIn.tsx line 228)
+            const latestRecords: any[] = [];
+            const seen = new Set<string>();
+            for (const item of filteredByFirm) {
+                const key = `${item.indentNo || item.indent_no}-${item.productName || item.product_name}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    latestRecords.push(item);
+                }
+            }
+
+            // Group by Vendor + Bill No (matching StoreIn.tsx line 241)
+            const uniqueGroupedKeys = new Set<string>();
+            const pendingItems = latestRecords.filter((i) =>
+                (i.planned6 || i.planned_6) && (i.planned6 || i.planned_6) !== '' &&
+                (!i.actual6 && !i.actual_6) &&
+                ((i.billStatus || i.bill_status) === 'Bill Received' || (i.billStatus || i.bill_status) === 'Not Received')
+            );
+
+            pendingItems.forEach((i) => {
+                const billNo = String(i.billNo || i.bill_no || '');
+                const key = `${i.vendorName || i.vendor_name}-${billNo}`;
+                uniqueGroupedKeys.add(key);
+            });
+
+            return uniqueGroupedKeys.size;
+        },
+    },
+    {
+        path: 'hod-store-check',
+        gateKey: 'hodStoreApproval',
+        name: 'HOD Check',
+        icon: <UserCheck size={20} />,
+        element: <HodStoreApproval />,
+        notifications: (storeInSheet: any[], user: any) => {
+            const data = Array.isArray(storeInSheet[0]) ? storeInSheet[0] : storeInSheet;
+            const firmFilter = user.firmNameMatch?.toLowerCase() === 'all' ? null : user.firmNameMatch;
+
+            return data.filter((sheet: any) => {
+                const isFirmMatch = !firmFilter || (sheet.firmNameMatch || sheet.firm_name_match) === firmFilter;
+                const isPlanned = (sheet.plannedHod || sheet.hod_planned || sheet.hodPlanned);
+                const isActual = (sheet.actualHod || sheet.hod_actual || sheet.hodActual);
+
+                return isFirmMatch &&
+                    isPlanned && isPlanned.toString().trim() !== '' &&
+                    (!isActual || isActual.toString().trim() === '');
+            }).length;
+        },
+    },
+    {
+        path: 'Full-Kiting',
+        gateKey: 'fullKiting',
+        name: 'Freight Payment',
+        icon: <Truck size={20} />,
+        element: <FullKiting />,
+        notifications: (sheets: any[], user: any) =>
+            sheets.filter((sheet: any) =>
+                (!user || (user.firmNameMatch || '').toLowerCase() === "all" || (sheet.firmNameMatch || sheet.firm_name_match) === user.firmNameMatch) &&
+                sheet.planned &&
+                sheet.planned.toString().trim() !== '' &&
+                (!sheet.actual || sheet.actual.toString().trim() === '')
+            ).length,
+    },
+    {
+        path: 'Payment-Status',
+        name: 'Process for Payment',
+        icon: <RefreshCw size={20} />,
+        element: <PaymentStatus />,
+        notifications: (sheetsData: any[]) => {
+            try {
+                const [poMasterSheet, paymentsSheet, user, storeInSheet] = sheetsData;
+                const poRows: any[] = Array.isArray(poMasterSheet) ? poMasterSheet : [];
+                const payments: any[] = Array.isArray(paymentsSheet) ? paymentsSheet : [];
+                const storeRows: any[] = Array.isArray(storeInSheet) ? storeInSheet : [];
+                const matchesFirm = (firm: string) =>
+                    !user || user.firmNameMatch?.toLowerCase() === 'all' || firm === user.firmNameMatch;
+                const round = (value: number) => Math.round(value * 100) / 100;
+                const normalize = (value: number) => Math.abs(value) < 1 ? 0 : round(value);
+
+                // Match the Pending tab's source order and keep the first balance for each bill.
+                const balances = new Map<string, number>();
+                const addBill = (party: string, bill: string, fallback: string, outstanding: number) => {
+                    const key = `${party || 'NoVendor'}-${bill || fallback}`;
+                    if (!balances.has(key)) balances.set(key, outstanding);
+                };
+
+                for (const record of poRows) {
+                    if (!matchesFirm(record.firmNameMatch)) continue;
+                    const status = String(record.status || record.indent_status || '').trim().toLowerCase();
+                    if (status === 'rejected' || status === 'cancelled') continue;
+
+                    const po = record.poNumber || record.po_number;
+                    const paymentPo = po || record.po_no;
+                    const paid = payments
+                        .filter(p => (p.poNumber || p.po_number || p.po_no) === paymentPo)
+                        .filter(p => {
+                            const status = String(p.status1 || p.status || '').toLowerCase();
+                            return status !== 'rejected' && status !== 'cancelled';
+                        })
+                        .reduce((sum, p) => sum + Number(p.payAmount || p.pay_amount || 0), 0);
+                    const linked = storeRows.find(row => (row.poNumber || row.po_number || '') === (paymentPo || ''));
+                    addBill(record.partyName || record.party_name, linked?.billNo || linked?.bill_no,
+                        `NoBill-${po || ''}`, normalize(round(Number(record.totalPoAmount || 0)) - round(paid)));
+                }
+
+                for (const payment of payments) {
+                    if (!matchesFirm(payment?.firmNameMatch || payment?.firm_name)) continue;
+                    if (String(payment?.status || '').toLowerCase() !== 'pending' || String(payment.planned || '').trim()) continue;
+
+                    const linked = storeRows.find(row =>
+                        (row.indentNo || row.indentNumber) === (payment.internalCode || payment.internal_code)
+                    );
+                    if (linked?.typeOfBill && linked.typeOfBill.toLowerCase() !== 'independent') continue;
+                    if (linked && (linked.hodStatus || linked.hod_status) !== 'Approved') continue;
+
+                    const po = payment.poNumber || payment.po_number;
+                    const outstanding = normalize(Number(
+                        payment.outstandingAmount || payment.outstanding_amount || payment.payAmount || payment.pay_amount || 0
+                    ));
+                    addBill(payment.partyName || payment.party_name,
+                        payment.billNo || payment.bill_no || linked?.billNo || linked?.bill_no,
+                        po ? `NoBill-${po}` : 'NoBill', outstanding);
+                }
+
+                for (const record of storeRows) {
+                    if (!matchesFirm(record.firmNameMatch)) continue;
+                    const amount = Number(record.billAmount || 0);
+                    const hasBill = amount > 0 || (record.billNo || '').trim() !== '';
+                    if (!hasBill || !(record.billStatus || '').trim()) continue;
+
+                    addBill(record.vendorName, record.billNo,
+                        record.poNumber ? `NoBill-${record.poNumber}` : 'NoBill', amount);
+                }
+
+                return Array.from(balances.values()).filter(outstanding => outstanding > 0).length;
+            } catch (error) {
+                console.error('Error calculating Payment-Status notifications:', error);
+                return 0;
+            }
+        }
+    },
+
+
+    {
+        path: 'Make-Payment',
+        gateKey: 'makePayment',
+        name: 'Make Payment',
+        icon: <CreditCard size={20} />,
+        element: <MakePayment />,
+        notifications: ([payments, storeRows]: any[]) => {
+            if (!Array.isArray(payments) || !Array.isArray(storeRows)) return 0;
+
+            // Keep the same bill lookup and grouping as the Pending Payments tab.
+            const billByIndent = new Map<string, string>();
+            for (const row of storeRows) {
+                const indent = row.indentNo || row.indentNumber;
+                if (indent) billByIndent.set(indent, row.billNo || '');
+            }
+
+            const seen = new Set<string>();
+            const bills = new Set<string>();
+            for (const payment of payments) {
+                const planned = String(payment.planned || '').trim();
+                const status = String(payment.status || '').toLowerCase();
+                if (!planned || status === 'completed') continue;
+
+                const indent = payment.internalCode;
+                const key = `${indent}-${payment.product}`;
+                if (seen.has(key)) continue;
+                seen.add(key);
+
+                const bill = billByIndent.get(indent) || 'NoBill';
+                bills.add(`${payment.partyName || 'NoVendor'}-${bill}`);
+            }
+
+            return bills.size;
+        },
+    },
+
+
+
+    // {
+    //     path: 'Exchange-Materials',
+    //     gateKey: 'exchangeMaterials',
+    //     name: 'Exchange Materials',
+    //     icon: <PackageCheck size={20} />,
+    //     element: <ExchangeMaterials />,
+    //     notifications: (sheets: any[]) =>
+    //         sheets.filter((sheet: any) =>
+    //             sheet.planned10 &&
+    //             sheet.planned10.toString().trim() !== '' &&
+    //             (!sheet.actual10 || sheet.actual10.toString().trim() === '')
+    //         ).length,
+    // },
+
+    // {
+    //     path: 'Return-Material-To-Party',
+    //     gateKey: 'returnMaterialToParty',
+    //     name: 'Return Material To Party',
+    //     icon: <RotateCcw size={20} />,
+    //     element: <ReturnMaterialToParty />,
+    //     notifications: (sheets: any[]) =>
+    //         sheets.filter((sheet: any) =>
+    //             sheet.planned8 &&
+    //             sheet.planned8.toString().trim() !== '' &&
+    //             (!sheet.actual8 || sheet.actual8.toString().trim() === '')
+    //         ).length,
+    // },
+
+    {
+        path: 'Quality-Check-In-Received-Item',
+        gateKey: 'insteadOfQualityCheckInReceivedItem',
+        name: 'Reject For GRN',
+        icon: <FileX size={20} />,
+        element: <QuantityCheckInReceiveItem />,
+        notifications: (sheetsData: any[], user: any) => {
+            const sheets = Array.isArray(sheetsData[0]) ? sheetsData[0] : sheetsData;
+            return sheets.filter((sheet: any) =>
+                (!user || (user.firmNameMatch || '').toLowerCase() === "all" || (sheet.firmNameMatch || sheet.firm_name_match) === user.firmNameMatch) &&
+                (sheet.planned7 || sheet.planned_7) &&
+                (sheet.planned7 || sheet.planned_7).toString().trim() !== '' &&
+                (!sheet.actual7 && !sheet.actual_7)
+            ).length;
+        },
+    },
+    {
+        path: 'Send-Debit-Note',
+        gateKey: 'sendDebitNote',
+        name: 'Send Debit Note',
+        icon: <Send size={20} />,
+        element: <SendDebitNote />,
+        notifications: (sheetsData: any[], user: any) => {
+            const sheets = Array.isArray(sheetsData[0]) ? sheetsData[0] : sheetsData;
+            return sheets.filter((sheet: any) =>
+                (!user || (user.firmNameMatch || '').toLowerCase() === "all" || (sheet.firmNameMatch || sheet.firm_name_match) === user.firmNameMatch) &&
+                (sheet.planned9 || sheet.planned_9) &&
+                (sheet.planned9 || sheet.planned_9).toString().trim() !== '' &&
+                (!sheet.actual9 && !sheet.actual_9)
+            ).length;
+        },
+    },
+
+    {
+        path: 'audit-data',
+        gateKey: 'auditData',
+        name: 'Audit Data',
+        icon: <BarChart size={20} />,
+        element: <AuditData />,
+        notifications: (sheets: any[], user: any) => {
+            const userFirm = (user?.firmNameMatch || '').trim().toLowerCase();
+            const hasDate = (value: unknown) => value != null && String(value).trim() !== '';
+            const pendingGroups = new Set<string>();
+
+            // Count the PO and stage groups shown in All Pending.
+            for (const row of sheets) {
+                const firm = (row.firmNameMatch || '').trim().toLowerCase();
+                if (userFirm !== 'all' && firm !== userFirm) continue;
+
+                const auditDone = String(row.status1 || '').toLowerCase() === 'done';
+                let stage: string;
+                if (hasDate(row.planned1) && !hasDate(row.actual1)) stage = 'AUDIT';
+                else if (!auditDone && hasDate(row.planned2) && !hasDate(row.actual2)) stage = 'RECTIFY';
+                else if (!auditDone && hasDate(row.planned3) && !hasDate(row.actual3)) stage = 'REAUDIT';
+                else if (hasDate(row.planned4) && !hasDate(row.actual4)) stage = 'TALLY_ENTRY';
+                else continue;
+
+                pendingGroups.add(`${row.poNumber || 'NO-PO'}-${stage}`);
+            }
+
+            return pendingGroups.size;
+        },
+    },
+
+    // {
+    //     path: 'rectify-the-mistake',
+    //     gateKey: 'rectifyTheMistake',
+    //     name: 'Rectify the mistake',
+    //     icon: <Users size={20} />,
+    //     element: <RectifyTheMistake />,
+    //     notifications: (sheets: any[]) => {
+    //         if (!sheets || !Array.isArray(sheets) || sheets.length === 0) return 0;
+
+    //         const sheetData = Array.isArray(sheets[0]) ? sheets[0] : sheets;
+
+    //         let count = 0;
+    //         sheetData.forEach((item: any) => {
+    //             const planned2 = item['Planned 2'] || item['planned2'];
+    //             const actual2 = item['Actual 2'] || item['actual2'];
+
+    //             const hasPlanned2 = planned2 && planned2.toString().trim() !== '';
+    //             const noActual2 = !actual2 || actual2.toString().trim() === '';
+
+    //             if (hasPlanned2 && noActual2) {
+    //                 count++;
+    //             }
+    //         });
+
+    //         return count;
+    //     },
+    // },
+
+    // {
+    //     path: 'reaudit-data',
+    //     gateKey: 'reauditData',
+    //     name: 'Reaudit Data',
+    //     icon: <Users size={20} />,
+    //     element: <ReauditData />,
+    //     notifications: (sheets: any[]) => {
+    //         if (!sheets || !Array.isArray(sheets) || sheets.length === 0) return 0;
+
+    //         const sheetData = Array.isArray(sheets[0]) ? sheets[0] : sheets;
+
+    //         let count = 0;
+    //         sheetData.forEach((item: any) => {
+    //             const planned3 = item['Planned 3'] || item['planned3'];
+    //             const actual3 = item['Actual 3'] || item['actual3'];
+
+    //             const hasPlanned3 = planned3 && planned3.toString().trim() !== '';
+    //             const noActual3 = !actual3 || actual3.toString().trim() === '';
+
+    //             if (hasPlanned3 && noActual3) {
+    //                 count++;
+    //             }
+    //         });
+
+    //         return count;
+    //     },
+    // },
+
+
+    //     {
+    //     path: 'take-entry-by-tally',
+    //     gateKey: 'takeEntryByTelly',
+    //     name: 'Take Entry By Tally',
+    //     icon: <ClipboardList size={20} />,
+    //     element: <TakeEntryByTally />,
+    //     notifications: (sheets: any[]) => {
+    //         if (!sheets || !Array.isArray(sheets) || sheets.length === 0) return 0;
+
+    //         const sheetData = Array.isArray(sheets[0]) ? sheets[0] : sheets;
+
+    //         let count = 0;
+    //         sheetData.forEach((item: any) => {
+    //             const planned4 = item['Planned 4'] || item['planned4'];
+    //             const actual4 = item['Actual 4'] || item['actual4'];
+
+    //             const hasPlanned4 = planned4 && planned4.toString().trim() !== '';
+    //             const noActual4 = !actual4 || actual4.toString().trim() === '';
+
+    //             if (hasPlanned4 && noActual4) {
+    //                 count++;
+    //             }
+    //         });
+
+    //         return count;
+    //     },
+    // },
+
+    //   {
+    //     path: 'AgainAuditing',
+    //     gateKey: 'againAuditing',
+    //     name: 'Again Auditing',
+    //     icon: <UserCheck size={20} />,
+    //     element: <AgainAuditing />,
+    //     notifications: (sheets: any[]) => {
+    //         if (!sheets || !Array.isArray(sheets) || sheets.length === 0) return 0;
+
+    //         // The sheet data is passed as the first item in the array
+    //         const sheetData = sheets[0];
+    //         if (!Array.isArray(sheetData)) return 0;
+
+    //         console.log('🔍 Again Auditing - Sheet data count:', sheetData.length);
+
+    //         let count = 0;
+    //         sheetData.forEach((item: any) => {
+    //             const planned5 = item['Planned 5'] || item['planned5'];
+    //             const actual5 = item['Actual 5'] || item['actual5'];
+
+    //             const hasPlanned5 = planned5 && planned5.toString().trim() !== '';
+    //             const noActual5 = !actual5 || actual5.toString().trim() === '';
+
+    //             if (hasPlanned5 && noActual5) {
+    //                 count++;
+    //             }
+    //         });
+
+    //         console.log('📈 Again Auditing - Final count:', count);
+    //         return count;
+    //     },
+    // },
+    // {
+    //     path: 'store-out-approval',
+    //     gateKey: 'storeOutApprovalView',
+    //     name: 'Store Out Approval',
+    //     icon: <PackageCheck size={20} />,
+    //     element: <StoreOutApproval />,
+    //     notifications: (sheets: any[]) =>
+    //         sheets.filter(
+    //             (sheet: any) =>
+    //                 sheet.planned6 !== '' &&
+    //                 sheet.actual6 === '' &&
+    //                 sheet.indentType === 'Store Out'
+    //         ).length,
+    // },
+    {
+        path: 'Bill-Not-Received',
+        gateKey: 'billNotReceived',
+        name: 'Bill Not Received',
+        icon: <FileWarning size={20} />,
+        element: <BillNotReceived />,
+        notifications: (sheets: any[], user: any) => {
+            // Count items where planned11 is set but actual11 is not
+            return sheets.filter((sheet: any) => {
+                const firmMatch = !user || (user.firmNameMatch || '').toLowerCase() === "all" || (sheet.firmNameMatch || sheet.firm_name_match) === user.firmNameMatch;
+                if (!firmMatch) return false;
+
+                const hasPlanned11 = sheet.planned11 && sheet.planned11.toString().trim() !== '';
+                const noActual11 = !sheet.actual11 || sheet.actual11.toString().trim() === '';
+
+                return hasPlanned11 && noActual11;
+            }).length;
+        },
+    },
+
+    {
+        path: 'DBforPc',
+        gateKey: 'dbForPc',
+        name: 'DB For PC',
+        icon: <PackageCheck size={20} />,
+        element: <DBforPc />,
+        notifications: (pcReportSheet: any[]) => {
+            const data = Array.isArray(pcReportSheet[0]) ? pcReportSheet[0] : pcReportSheet;
+            return data.reduce((sum: number, stage: any) => sum + (Number(stage.totalPending) || 0), 0);
+        },
+    },
+
+    {
+        path: 'administration',
+        gateKey: 'administrate',
+        name: 'Adminstration',
+        icon: <ShieldUser size={20} />,
+        element: <Administration />,
+        notifications: () => 0,
+    },
+    // {
+    //     path: 'training-video',
+    //     name: 'Training Video',
+    //     icon: <VideoIcon size={20} />,
+    //     element: <TrainnigVideo />,
+    //     notifications: () => 0,
+    // },
+    // {
+    //     path: 'license',
+    //     name: 'License',
+    //     icon: <KeyRound size={20} />,
+    //     element: <Liecense />,
+    //     notifications: () => 0,
+    // },
+
+];
+
+const rootElement = document.getElementById('root');
+
+// Cache the root instance to prevent "createRoot() called multiple times" warning
+let root: ReturnType<typeof createRoot> | null = null;
+
+if (rootElement) {
+    // Only create root once, reuse it on subsequent renders (HMR)
+    if (!root) {
+        root = createRoot(rootElement);
+    }
+
+    root.render(
+        <StrictMode>
+            <AuthProvider>
+                <BrowserRouter>
+                    <Routes>
+                        <Route path="/login" element={<Navigate to="/" replace />} />
+                        <Route
+                            path="/"
+                            element={
+                                <SheetsProvider>
+                                    <App routes={routes} />
+                                </SheetsProvider>
+                            }
+                        >
+                            {routes.map(({ path, element }) => (
+                                <Route
+                                    key={path}
+                                    path={path}
+                                    element={element}
+                                />
+                            ))}
+                            <Route path="*" element={<Navigate to="/" replace />} />
+                        </Route>
+                    </Routes>
+                </BrowserRouter>
+            </AuthProvider>
+        </StrictMode>
+    );
+}
